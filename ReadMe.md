@@ -1,147 +1,120 @@
 <div align="center">
 
-<pre style="color:#FF2E2E;">
- ██╗     ███████╗ ██████╗ ███╗   ██╗██╗    ██╗ █████╗ ██████╗ ██████╗  ██████╗ 
- ██║     ██╔════╝██╔═══██╗████╗  ██║██║    ██║██╔══██╗██╔══██╗██╔══██╗██╔═══██╗
- ██║     █████╗  ██║   ██║██╔██╗ ██║██║ █╗ ██║███████║██████╔╝██║  ██║██║   ██║
- ██║     ██╔══╝  ██║   ██║██║╚██╗██║██║███╗██║██╔══██║██╔══██╗██║  ██║██║   ██║
- ███████╗███████╗╚██████╔╝██║ ╚████║╚███╔███╔╝██║  ██║██║  ██║██████╔╝╚██████╔╝
- ╚══════╝╚══════╝ ╚═════╝ ╚═╝  ╚═══╝ ╚══╝╚══╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═════╝  ╚═════╝ 
-</pre>
-
-<p>
-<strong>
-<code style="color:#FF2E2E;">[SYSTEM: OPERATIONAL]</code> 
-| <code style="color:#FF2E2E;">[IDENTITY: LEONWARDO]</code> 
-| <code style="color:#FF2E2E;">[POSITION: FOUNDER & CHAIRMAN]</code>
-</strong>
-</p>
-
-<p style="color:#FF2E2E;"><strong>X DELTA CORE (XDC)</strong></p>
-
-<a href="https://xdeltacore.com">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=16&duration=2500&pause=800&color=FF2E2E&center=true&vCenter=true&width=550&lines=Enterprise+Systems+Architecture.;Business+Automation+at+Scale.;Intelligent+Platforms+for+the+Future.;XDC+Core+%7C+System+Initialized." />
+<a href="https://leonwardo.me">
+  <img src="assets/header.svg" width="100%" alt="Leonwardo — Founder &amp; Chairman · X Delta Core"/>
 </a>
 
-</div>
+<br/>
 
-<hr style="border-color:#FF2E2E;">
-
-<h3>🏢 <code style="color:#FF2E2E;">[Corporate Overview]</code></h3>
-
-<p>
-O <strong>X Delta Core (XDC)</strong> é uma plataforma tecnológica orientada para a criação de <strong>infraestruturas digitais empresariais</strong>, focada em automação, escalabilidade e inteligência de dados.
-</p>
-
-<p>
-A visão é desenvolver um <strong>ecossistema unificado</strong> onde empresas possam gerir operações, analisar desempenho e lançar soluções digitais de forma rápida, eficiente e inteligente.
-</p>
-
-<blockquote>
-<p><code>&gt;_</code> 📊 Gestão empresarial centralizada</p>
-<p><code>&gt;_</code> 🤖 Automação inteligente com IA</p>
-<p><code>&gt;_</code> 🌐 Geração de plataformas web personalizadas</p>
-<p><code>&gt;_</code> 🚀 Arquitetura escalável para crescimento global</p>
-</blockquote>
-
-<hr style="border-color:#FF2E2E;">
-
-<h3>⚙️ <code style="color:#FF2E2E;">[Technology Stack]</code></h3>
-
-<div align="center">
-
-<img src="https://img.shields.io/badge/React-000000?style=for-the-badge&logo=react&logoColor=FF2E2E"/>
-<img src="https://img.shields.io/badge/Node.js-000000?style=for-the-badge&logo=node.js&logoColor=FF2E2E"/>
-<img src="https://img.shields.io/badge/PHP-000000?style=for-the-badge&logo=php&logoColor=FF2E2E"/>
-<img src="https://img.shields.io/badge/PostgreSQL-000000?style=for-the-badge&logo=postgresql&logoColor=FF2E2E"/>
-<img src="https://img.shields.io/badge/MySQL-000000?style=for-the-badge&logo=mysql&logoColor=FF2E2E"/>
-
-<br>
-
-<img src="https://img.shields.io/badge/TailwindCSS-000000?style=for-the-badge&logo=tailwind-css&logoColor=FF2E2E"/>
-<img src="https://img.shields.io/badge/Vite-000000?style=for-the-badge&logo=vite&logoColor=FF2E2E"/>
-<img src="https://img.shields.io/badge/Docker-000000?style=for-the-badge&logo=docker&logoColor=FF2E2E"/>
-<img src="https://img.shields.io/badge/XAMPP-000000?style=for-the-badge&logo=xampp&logoColor=FF2E2E"/>
+<a href="https://leonwardo.me"><img src="https://img.shields.io/badge/leonwardo.me-0A0C12?style=for-the-badge&logo=googlechrome&logoColor=FF2E2E" alt="Website"/></a>
+<a href="https://xdeltacore.com"><img src="https://img.shields.io/badge/xdeltacore.com-0A0C12?style=for-the-badge&logo=safari&logoColor=FF2E2E" alt="X Delta Core"/></a>
+<a href="mailto:operations@xdeltacore.com"><img src="https://img.shields.io/badge/Email-0A0C12?style=for-the-badge&logo=gmail&logoColor=FF2E2E" alt="Email"/></a>
+<a href="https://discord.gg/N4kWYVsgSj"><img src="https://img.shields.io/badge/Discord-0A0C12?style=for-the-badge&logo=discord&logoColor=FF2E2E" alt="Discord"/></a>
+<a href="https://github.com/X-Delta-Core"><img src="https://img.shields.io/badge/X--Delta--Core-0A0C12?style=for-the-badge&logo=github&logoColor=FF2E2E" alt="GitHub Org"/></a>
+<img src="https://komarev.com/ghpvc/?username=Leonwardo&label=PROFILE%20VIEWS&color=FF2E2E&style=for-the-badge" alt="Profile views"/>
 
 </div>
 
-<hr style="border-color:#FF2E2E;">
+<br/>
 
-<h3>🚀 <code style="color:#FF2E2E;">[Core Systems]</code></h3>
+<img src="assets/sec-01.svg" width="100%" alt="01 — Quem sou"/>
+
+<img src="assets/about.svg" width="100%" alt="Terminal: whoami — Leonwardo, Founder &amp; Chairman @ X Delta Core"/>
 
 <table>
-<thead>
 <tr>
-<th align="left">System</th>
-<th align="center">Status</th>
-<th align="left">Description</th>
+<td width="55%" valign="top">
+
+### `> corporate.overview`
+
+O **X Delta Core (XDC)** é uma plataforma tecnológica orientada para a criação de **infraestruturas digitais empresariais**, focada em automação, escalabilidade e inteligência de dados.
+
+A visão é construir um **ecossistema unificado** onde empresas possam gerir operações, analisar desempenho e lançar soluções digitais de forma rápida, eficiente e inteligente.
+
+</td>
+<td width="45%" valign="top">
+
+### `> mission.modules`
+
+- 📊 **Gestão empresarial** centralizada
+- 🤖 **Automação inteligente** com IA
+- 🌐 **Plataformas web** personalizadas
+- 🚀 **Arquitetura escalável** para crescimento global
+- 🔐 **Segurança first** em cada camada
+
+</td>
 </tr>
-</thead>
-
-<tbody>
-
-<tr>
-<td><strong>XDC Core Platform</strong></td>
-<td align="center"><code>[LIVE]</code></td>
-<td>Infraestrutura principal para gestão de empresas e automação de processos.</td>
-</tr>
-
-<tr>
-<td><strong>XDC Dashboard</strong></td>
-<td align="center"><code>[IN DEVELOPMENT]</code></td>
-<td>Interface analítica para controlo de métricas, operações e utilizadores.</td>
-</tr>
-
-<tr>
-<td><strong>XDC AI Engine</strong></td>
-<td align="center"><code>[IN PROGRESS]</code></td>
-<td>Motor de inteligência artificial para otimização e criação automática de sistemas.</td>
-</tr>
-
-</tbody>
 </table>
 
-<p>
-<strong><code>[STATUS]:</code></strong> <code style="color:#FF2E2E;">SCALING</code><br>
-<strong><code>[VISION]:</code></strong> <code>DIGITALIZE • AUTOMATE • DOMINATE</code>
-</p>
+<br/>
 
-<hr style="border-color:#FF2E2E;">
+<img src="assets/sec-02.svg" width="100%" alt="02 — Projeto principal"/>
 
-<h3>📡 <code style="color:#FF2E2E;">[Contact & Network]</code></h3>
-
-<div align="center">
-
-<a href="mailto:operations@xdeltacore.com">
-<img src="https://img.shields.io/badge/Email-000000?style=for-the-badge&logo=gmail&logoColor=FF2E2E"/>
+<a href="https://github.com/X-Delta-Core/xdc-dash.server">
+  <img src="assets/xdc-control.svg" width="100%" alt="XDC Control — painel de gestão para servidores Linux"/>
 </a>
 
-<a href="https://discord.gg/N4kWYVsgSj">
-<img src="https://img.shields.io/badge/Discord-000000?style=for-the-badge&logo=discord&logoColor=FF2E2E"/>
-</a>
+<div align="center">
+
+<a href="https://github.com/X-Delta-Core/xdc-dash.server"><img src="https://img.shields.io/badge/Ver_reposit%C3%B3rio-FF2E2E?style=for-the-badge&logo=github&logoColor=white" alt="Ver repositório"/></a>
+<a href="https://github.com/X-Delta-Core/xdc-dash.server#install-one-command"><img src="https://img.shields.io/badge/Instalar_em_1_comando-0A0C12?style=for-the-badge&logo=gnubash&logoColor=FF2E2E" alt="Instalar"/></a>
+<a href="https://github.com/X-Delta-Core/xdc-dash.server/blob/main/CHANGELOG.md"><img src="https://img.shields.io/badge/Changelog-0A0C12?style=for-the-badge&logo=keepachangelog&logoColor=FF2E2E" alt="Changelog"/></a>
 
 </div>
 
-<p align="center">
-<code>operations@xdeltacore.com</code>
-</p>
+```bash
+curl -fsSL https://raw.githubusercontent.com/X-Delta-Core/xdc-dash.server/main/scripts/install.sh | sudo bash
+```
 
-<hr style="border-color:#FF2E2E;">
+<br/>
 
-<h3>📊 <code style="color:#FF2E2E;">[System Analytics]</code></h3>
+<img src="assets/sec-03.svg" width="100%" alt="03 — Core Systems"/>
+
+<img src="assets/systems.svg" width="100%" alt="Core Systems: XDC Core Platform (LIVE), XDC Control (BETA v0.9.1), XDC AI Engine (IN PROGRESS)"/>
 
 <div align="center">
-<img src="https://github-readme-stats.vercel.app/api?username=Leonwardo&show_icons=true&theme=tokyonight&hide_border=true&title_color=FF2E2E&icon_color=FF2E2E&text_color=FFFFFF&bg_color=0D1117"/>
+
+`[STATUS]: SCALING` &nbsp;·&nbsp; `[VISION]: DIGITALIZE • AUTOMATE • DOMINATE`
+
 </div>
 
-<br>
+<br/>
+
+<img src="assets/sec-04.svg" width="100%" alt="04 — Tech Stack"/>
+
+<img src="assets/tech-orbit.svg" width="100%" alt="Tech stack em órbita 3D"/>
 
 <div align="center">
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Leonwardo&bg_color=0D1117&color=FF2E2E&line=FF2E2E&point=FFFFFF&area=true&hide_border=true"/>
+  <br/>
+  <img src="https://skillicons.dev/icons?i=python,fastapi,nodejs,ts,js,php,react,tailwind,vite&theme=dark" alt="Linguagens e frameworks"/>
+  <br/><br/>
+  <img src="https://skillicons.dev/icons?i=postgres,mysql,sqlite,docker,nginx,linux,ubuntu,githubactions,git,vscode&theme=dark" alt="Dados e infraestrutura"/>
 </div>
 
-<hr style="border-color:#FF2E2E;">
+<br/>
+
+<img src="assets/sec-05.svg" width="100%" alt="05 — Atividade"/>
+
+<img src="assets/stats.svg" width="100%" alt="Cidade 3D de contribuições GitHub, sequências e linguagens"/>
+
+<br/>
+
+<img src="assets/sec-06.svg" width="100%" alt="06 — Contacto"/>
 
 <div align="center">
-<code style="color:#FF2E2E;">&gt;_ XDC NETWORK READY</code>
+
+| Canal | Endereço |
+| :-- | :-- |
+| 📧 **Operações** | [`operations@xdeltacore.com`](mailto:operations@xdeltacore.com) |
+| 💬 **Comunidade** | [`discord.gg/N4kWYVsgSj`](https://discord.gg/N4kWYVsgSj) |
+| 🌐 **Pessoal** | [`leonwardo.me`](https://leonwardo.me) |
+| 🏢 **Empresa** | [`xdeltacore.com`](https://xdeltacore.com) |
+| 📍 **Base** | `Faro, Portugal` |
+
 </div>
+
+<br/>
+
+<img src="assets/footer.svg" width="100%" alt="XDC Network Ready"/>
+
+<!-- Assets gerados por tools/build_assets.py · estatísticas por tools/build_stats.py (GitHub Actions, diariamente) -->
