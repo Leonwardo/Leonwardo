@@ -74,10 +74,17 @@ def doc(w: int, h: int, title: str, body: str, style: str = "", serif: bool = Fa
             f"<style>{css}</style>{body}</svg>\n")
 
 
-def write(name: str, content: str) -> None:
-    ASSETS.mkdir(parents=True, exist_ok=True)
-    (ASSETS / name).write_text(content, encoding="utf-8")
-    print(f"  {name:<26} {len(content.encode()) / 1024:7.1f} KB")
+# Os SVG estáticos vivem numa pasta versionada (assets/v4/…): ao mudar de versão o
+# caminho muda e nenhum browser ou CDN mostra a versão antiga em cache.
+# Os SVG de atividade (atualizados a cada 6 h) ficam em assets/ com nome fixo.
+VERSION = "v4"
+
+
+def write(name: str, content: str, static: bool = True) -> None:
+    folder = ASSETS / VERSION if static else ASSETS
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / name).write_text(content, encoding="utf-8")
+    print(f"  {(VERSION + '/' if static else '') + name:<30} {len(content.encode()) / 1024:7.1f} KB")
 
 
 def anim(attr: str, dur: float, values, begin: float = 0, extra: str = "") -> str:

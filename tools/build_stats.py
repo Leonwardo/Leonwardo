@@ -247,7 +247,7 @@ def render_activity(days: list[tuple[dt.date, int]], org_commits: int, org_repo_
     style = (".b{transform-box:fill-box;transform-origin:50% 100%;animation:grow 1.1s cubic-bezier(.2,.8,.2,1) both}"
              "@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}"
              ".t{animation:up .8s ease-out both}@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}")
-    write("activity.svg", doc(W, H, f"Atividade: {total} contribuições, {org_commits} commits na X-Delta-Core, sequência atual {cur} dias", body, style))
+    write("activity.svg", doc(W, H, f"Atividade: {total} contribuições, {org_commits} commits na X-Delta-Core, sequência atual {cur} dias", body, style), static=False)
 
 
 # ───────────── activity-feed.svg ─────────────
@@ -306,7 +306,7 @@ def render_feed(commits: list[dict], repos: list[dict], langs):
         + "</g>"
     )
     style = ".t{animation:up .7s ease-out both}@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}"
-    write("activity-feed.svg", doc(W, H, "Últimos commits na X-Delta-Core, repositórios e linguagens", body, style))
+    write("activity-feed.svg", doc(W, H, "Últimos commits na X-Delta-Core, repositórios e linguagens", body, style), static=False)
 
 
 def main():

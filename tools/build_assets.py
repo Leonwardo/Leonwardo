@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import math
 import random
+import re
+from pathlib import Path
 
 from xdc_style import (BG, CARD, CARD2, EDGE, EDGE2, GOLD, GOLD_D, GOLD_L, GREEN, MUTED,
                        SANS, SERIF, SOFT, TXT, anim, card, doc, esc, gold_defs, n, n2, pill,
@@ -137,8 +139,8 @@ def header():
     core = wireframe(ov, oe, cx, cy, 142, 72, 26, lambda t: (0.5, -2 * TAU * t, 0.3),
                      "#FFFFFF", 1, op=(0.04, 0.4))
 
-    p, _ = pill(72, 70, "Disponível para novos projetos", pulse=True)
-    facts = ["Faro, Portugal", "Estratégia · Design · Engenharia", "Desde 2023"]
+    p, _ = pill(72, 70, "Disponível para novas oportunidades", pulse=True)
+    facts = ["Faro, Portugal", "Full-stack · APIs · Infraestrutura", "Sistemas em produção"]
     fx, fparts = 72, []
     for i, f in enumerate(facts):
         if i:
@@ -154,7 +156,7 @@ def header():
         + fade(1, f'<text x="68" y="188" font-family="{SANS}" font-size="92" font-weight="800" '
                   f'letter-spacing="-3" fill="{TXT}">Leonwardo</text>')
         + fade(2, f'<text x="73" y="228" font-family="{SANS}" font-size="13.5" font-weight="700" '
-                  f'letter-spacing="3.6" fill="{GOLD}">FOUNDER &amp; CHAIRMAN  ·  X DELTA CORE</text>')
+                  f'letter-spacing="3.6" fill="{GOLD}">SOFTWARE ENGINEER  ·  FULL-STACK &amp; INFRAESTRUTURA</text>')
         + fade(3, f'<text x="72" y="290" font-family="{SANS}" font-size="33" font-weight="600" '
                   f'letter-spacing="-.5" fill="{TXT}">Construo os sistemas que fazem</text>'
                   f'<text x="72" y="334" font-family="{SANS}" font-size="33" font-weight="600" '
@@ -185,7 +187,7 @@ def header():
         + f'<rect x="0" y="{H - 1.5}" width="{W}" height="1.5" fill="url(#goldH)" opacity=".7"/>'
         + "</g>"
     )
-    write("header.svg", doc(W, H, "Leonwardo — Founder & Chairman, X Delta Core. Construo os sistemas que fazem as empresas avançar.",
+    write("header.svg", doc(W, H, "Leonwardo — Software Engineer, full-stack e infraestrutura. Construo os sistemas que fazem as empresas avançar.",
                             body, FADE, serif=True))
 
 
@@ -195,6 +197,8 @@ ICON_GRID = ('<rect x="-7" y="-7" width="6" height="6" rx="1.5"/><rect x="1" y="
              '<rect x="-7" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="1" width="6" height="6" rx="1.5"/>')
 ICON_DOC = '<path d="M-5.5-8h7l4 4v12h-11z"/><path d="M-2.5-1h5M-2.5 3h5"/>'
 ICON_MAIL = '<rect x="-8" y="-6" width="16" height="12" rx="2"/><path d="M-7.5-5 0 1l7.5-6"/>'
+ICON_CODE = '<path d="M-3-7 3 7M-5.5-4-9 0l3.5 4M5.5-4 9 0l-3.5 4"/>'
+ICON_LAYERS = '<path d="M0-8 8-4 0 0-8-4z"/><path d="M-8 0 0 4 8 0M-8 4 0 8 8 4"/>'
 ICON_CHAT = ('<path d="M-8-5.5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H-1l-4 3.5V4.5h-1a2 2 0 0 1-2-2z"/>'
              '<path d="M-3.5-1.5h7M-3.5 1.5h4"/>')
 
@@ -243,19 +247,19 @@ def about():
     W, H = 1200, 500
     head = (
         f'<text x="56" y="72" font-family="{SANS}" font-size="12" font-weight="700" letter-spacing="3.2" fill="{GOLD}">PERFIL</text>'
-        f'<text x="56" y="116" font-family="{SANS}" font-size="27" font-weight="700" letter-spacing="-.4" fill="{TXT}">Engenharia de software à medida,</text>'
-        f'<text x="56" y="152" font-family="{SANS}" font-size="27" font-weight="700" letter-spacing="-.4" fill="{TXT}">do primeiro esboço à '
-        f'<tspan font-family="{SERIF}" font-style="italic" font-weight="500" font-size="30" fill="{GOLD}">operação completa.</tspan></text>'
+        f'<text x="56" y="116" font-family="{SANS}" font-size="27" font-weight="700" letter-spacing="-.4" fill="{TXT}">Software completo, do primeiro</text>'
+        f'<text x="56" y="152" font-family="{SANS}" font-size="27" font-weight="700" letter-spacing="-.4" fill="{TXT}">esboço até à '
+        f'<tspan font-family="{SERIF}" font-style="italic" font-weight="500" font-size="30" fill="{GOLD}">produção.</tspan></text>'
     )
-    para = ["Fundador e Chairman da X Delta Core, em Faro. Lidero uma equipa",
-            "que junta estratégia, design, software e automação num só parceiro",
-            "técnico — com código próprio, arquitetura documentada e",
-            "acompanhamento muito depois do lançamento."]
+    para = ["Engenheiro de software em Faro. Desenho e construo sistemas",
+            "completos — interfaces, APIs, dados e servidores — e mantenho-os",
+            "estáveis em produção. Fundei a X Delta Core, onde desenvolvo",
+            "produtos como o XDC Control e o XDC Portal."]
     body_txt = "".join(f'<text x="56" y="{202 + i * 27}" font-family="{SANS}" font-size="16.5" fill="{SOFT}">{esc(l)}</text>'
                        for i, l in enumerate(para))
-    pillars = [("01", "Estratégia", ["Contexto, prioridades e", "retorno antes do código."]),
-               ("02", "Design", ["Experiências que mudam", "a forma de trabalhar."]),
-               ("03", "Engenharia", ["Software, dados e infra", "preparados para crescer."])]
+    pillars = [("01", "Produto & UI", ["Interfaces rápidas,", "claras e acessíveis."]),
+               ("02", "Back-end & APIs", ["Serviços seguros e", "APIs documentadas."]),
+               ("03", "Infraestrutura", ["Linux, deploy e", "monitorização 24/7."])]
     cols = []
     for i, (num, t, lines) in enumerate(pillars):
         x = 56 + i * 222
@@ -263,7 +267,7 @@ def about():
             f'<rect x="{x}" y="340" width="204" height="1" fill="{EDGE2}"/>'
             f'<rect x="{x}" y="339.5" width="36" height="2" fill="{GOLD}"/>'
             f'<text x="{x}" y="380" font-family="{SERIF}" font-style="italic" font-size="22" fill="{GOLD}">{num}</text>'
-            f'<text x="{x + 36}" y="380" font-family="{SANS}" font-size="18" font-weight="700" fill="{TXT}">{t}</text>'
+            f'<text x="{x + 36}" y="380" font-family="{SANS}" font-size="18" font-weight="700" fill="{TXT}">{esc(t)}</text>'
             + "".join(f'<text x="{x}" y="{412 + k * 22}" font-family="{SANS}" font-size="14" fill="{MUTED}">{esc(l)}</text>'
                       for k, l in enumerate(lines))))
 
@@ -313,7 +317,7 @@ def about():
             "</defs>")
     body = (defs + card(W, H) + '<g clip-path="url(#frame)">' + fade(0, head) + fade(1, body_txt)
             + "".join(cols) + "".join(g) + "</g>")
-    write("about.svg", doc(W, H, "Perfil: fundador e Chairman da X Delta Core, Faro, Portugal. Estratégia, design e engenharia.",
+    write("about.svg", doc(W, H, "Perfil: engenheiro de software em Faro, Portugal. Produto e interface, back-end e APIs, infraestrutura.",
                            body, FADE, serif=True))
 
 
@@ -370,11 +374,11 @@ def sys_control():
         x, y = 58 + (i % 2) * 270, 304 + (i // 2) * 36
         ft += (f'<rect x="{x}" y="{y - 10}" width="7" height="7" fill="{GOLD}" transform="rotate(45 {x + 3.5} {y - 6.5})"/>'
                f'<text x="{x + 20}" y="{y}" font-family="{SANS}" font-size="16" font-weight="500" fill="{SOFT}">{esc(f)}</text>')
-    st, _ = pill(58, 52, "EM PRODUÇÃO · v0.9.1", GREEN)
+    st, _ = pill(58, 52, "EM PRODUÇÃO · v0.9.1 · PROJETO PRINCIPAL", GREEN)
     meta, mx = "", 58
-    for lab, val in (("LICENÇA", "Source-available"), ("PLATAFORMA", "Linux · systemd"), ("ACESSO", "Túnel SSH · 2FA")):
+    for lab, val in (("PAPEL", "Produto & engenharia"), ("STACK", "Python · FastAPI"), ("LICENÇA", "Source-available")):
         meta += (f'<text x="{mx}" y="438" font-family="{SANS}" font-size="10.5" font-weight="700" letter-spacing="2" fill="{MUTED}">{lab}</text>'
-                 f'<text x="{mx}" y="460" font-family="{SANS}" font-size="14.5" font-weight="600" fill="{TXT}">{val}</text>')
+                 f'<text x="{mx}" y="460" font-family="{SANS}" font-size="14.5" font-weight="600" fill="{TXT}">{esc(val)}</text>')
         mx += 172
     cta = (f'<g transform="translate(58 484)"><rect width="196" height="40" rx="20" fill="{GOLD}"/>'
            f'<text x="22" y="25.5" font-family="{SANS}" font-size="14" font-weight="800" fill="#14110A">Ver repositório</text>'
@@ -497,19 +501,19 @@ def sys_row(name, kicker, title, desc, tags, status, status_col, meta, cta, embl
 
 def systems():
     sys_control()
-    sys_row("portal", "PLATAFORMA DE CLIENTES · IN-HOUSE", "XDC Portal",
+    sys_row("portal", "PLATAFORMA WEB · GESTÃO DE CLIENTES", "XDC Portal",
             ["Cada cliente acompanha o seu projeto num só lugar: etapas em tempo",
              "real, tickets em conversa, reuniões e faturas — com painel para a equipa."],
             ["6 idiomas", "Verificação em 2 passos", "Permissões por função"],
             "EM PRODUÇÃO", GREEN, [("ENDEREÇO", "xdeltacore.com/login"), ("PERFIS", "Cliente · Técnico · Admin")],
             "Abrir portal", emblem_portal)
-    sys_row("trackitmoney", "APLICAÇÃO WEB · PROJETO PARCEIRO", "TrackItMoney",
+    sys_row("trackitmoney", "APLICAÇÃO WEB · FINANÇAS PESSOAIS E NEGÓCIO", "TrackItMoney",
             ["Finanças pessoais e de negócio: transações, subscrições, cofres,",
              "empréstimos, investimentos e ROI, com exportação Excel real."],
             ["React 18", "TypeScript", "XDC API", "15 conectores"],
-            "EM PRODUÇÃO · v1.4", GREEN, [("ENDEREÇO", "track.xdeltacore.com"), ("RELAÇÃO", "Investimento X Delta Core")],
+            "EM PRODUÇÃO · v1.4", GREEN, [("ENDEREÇO", "track.xdeltacore.com"), ("RELAÇÃO", "Projeto parceiro")],
             "Abrir aplicação", emblem_money)
-    sys_row("sentinel", "OBSERVABILIDADE & SLA · PRÓXIMO SISTEMA", "XDC Sentinel",
+    sys_row("sentinel", "OBSERVABILIDADE & SLA · EM DESENHO", "XDC Sentinel",
             ["Centro de monitorização de todos os servidores e sites geridos:",
              "uptime, alertas, incidentes, relatórios de SLA e páginas de estado."],
             ["Agentes XDC Control", "Alertas", "Relatórios SLA", "Status pages"],
@@ -518,23 +522,44 @@ def systems():
 
 
 # ───────────────────────── arquitetura / stack ─────────────────────────
+ICONS = Path(__file__).resolve().parent / "icons"
+
+
+def logo(icon_id, x, y, size, uid, mono="", color=GOLD):
+    """Logótipo real (skillicons, guardado em tools/icons) embutido no SVG, ou monograma."""
+    path = ICONS / f"{icon_id}.svg" if icon_id else None
+    if not path or not path.exists():
+        return (f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="{n(size * 0.234)}" fill="#242938"/>'
+                f'<text x="{n(x + size / 2)}" y="{n(y + size * 0.64)}" text-anchor="middle" font-family="{SANS}" '
+                f'font-size="{n(size * 0.36)}" font-weight="800" fill="{color}">{esc(mono)}</text>')
+    raw = path.read_text(encoding="utf-8")
+    inner = re.search(r'<g transform="translate\(0, 0\)">\s*(<svg.*</svg>)\s*</g>', raw, re.S).group(1)
+    inner = re.sub(r"^<svg[^>]*>", f'<svg x="{n(x)}" y="{n(y)}" width="{size}" height="{size}" viewBox="0 0 256 256" fill="none">',
+                   inner, count=1)
+    for i in set(re.findall(r'\bid="([^"]+)"', inner)):
+        inner = (inner.replace(f'id="{i}"', f'id="{uid}{i}"').replace(f"url(#{i})", f"url(#{uid}{i})")
+                 .replace(f'href="#{i}"', f'href="#{uid}{i}"'))
+    return inner
+
+
 def stack():
-    W, H = 1200, 500
+    W, H = 1200, 540
     layers = [
         ("Interface", ["Web apps, portais e sites", "rápidos e acessíveis."],
-         [("React", "#61DAFB"), ("TypeScript", "#3178C6"), ("Vite", "#8B8CFF"), ("Tailwind CSS", "#38BDF8"),
-          ("Framer Motion", "#E5E5E5"), ("Recharts", "#22B5BF")], "TrackItMoney · XDC Portal"),
+         [("React", "react"), ("TypeScript", "ts"), ("Vite", "vite"), ("Tailwind CSS", "tailwind"),
+          ("JavaScript", "js"), ("HTML5 & CSS", "html")], "TrackItMoney · XDC Portal"),
         ("Serviços & APIs", ["APIs documentadas e", "serviços seguros."],
-         [("Node.js", "#5FA04E"), ("Express", "#BFBFBF"), ("Python", "#4B8BBE"), ("FastAPI", "#05998B"),
-          ("ASP.NET Core", "#7C5CE0"), ("PHP", "#8892BF")], "XDC API · XDC Control"),
+         [("Node.js", "nodejs"), ("Express", "express"), ("Python", "py"), ("FastAPI", "fastapi"),
+          ("ASP.NET Core", "dotnet"), ("PHP", "php")], "XDC Control · XDC API"),
         ("Dados", ["Modelos claros, relatórios", "e exportação."],
-         [("MySQL", "#4479A1"), ("PostgreSQL", "#5A7FD6"), ("SQLite", "#4FA3D1"), ("ExcelJS", "#2E9E5B"),
-          ("Chart.js", "#FF6384")], "XDC API · Dashboards BI"),
+         [("MySQL", "mysql"), ("PostgreSQL", "postgres"), ("SQLite", "sqlite"),
+          ("ExcelJS", None, "XLS", "#3FB27F"), ("Chart.js", None, "CH", "#FF6384"), ("Recharts", None, "RC", "#22B5BF")],
+         "Dashboards BI · TrackItMoney"),
         ("Infraestrutura", ["Servidores geridos, deploy", "e monitorização."],
-         [("Linux", "#FCC624"), ("Nginx", "#1FA84F"), ("Docker", "#2496ED"), ("systemd", "#9DC9B2"),
-          ("Cloudflare", "#F38020"), ("GitHub Actions", "#2088FF")], "XDC Control"),
+         [("Linux", "linux"), ("Nginx", "nginx"), ("Docker", "docker"), ("Cloudflare", "cloudflare"),
+          ("GitHub Actions", "githubactions"), ("Git", "git")], "XDC Control"),
     ]
-    cw, gap, x0, y0, ch = 264, 28, 30, 30, 440
+    cw, gap, x0, y0, ch = 264, 28, 30, 30, 480
     out = []
     for i, (name, desc, tools, used) in enumerate(layers):
         x = x0 + i * (cw + gap)
@@ -546,10 +571,12 @@ def stack():
                                 "#3A311C" if active else "#111412", "#4A3E22" if active else "#181B19",
                                 "#5A4B28" if active else "#1E2220", GOLD if active else "#FFFFFF",
                                 ".95" if active else ".14", "", 6)
-        tl = "".join(
-            f'<circle cx="{x + 30}" cy="{y0 + 224 + j * 29}" r="4.5" fill="{c}"/>'
-            f'<text x="{x + 46}" y="{y0 + 229 + j * 29}" font-family="{SANS}" font-size="15.5" font-weight="600" fill="{TXT}">{esc(t)}</text>'
-            for j, (t, c) in enumerate(tools))
+        tl = ""
+        for j, tool in enumerate(tools):
+            t, icon_id = tool[0], tool[1]
+            ty = y0 + 206 + j * 36
+            tl += (logo(icon_id, x + 24, ty, 28, f"i{i}{j}", *(tool[2:4]))
+                   + f'<text x="{x + 64}" y="{ty + 19.5}" font-family="{SANS}" font-size="15.5" font-weight="600" fill="{TXT}">{esc(t)}</text>')
         out.append(fade(i,
             f'<rect x="{x}" y="{y0}" width="{cw}" height="{ch}" rx="16" fill="{CARD2}" stroke="{EDGE}"/>'
             f'<rect x="{x + 24}" y="{y0}" width="44" height="2" fill="{GOLD}"/>'
@@ -559,9 +586,9 @@ def stack():
             + "".join(f'<text x="{x + 24}" y="{y0 + 172 + k * 20}" font-family="{SANS}" font-size="13.5" fill="{MUTED}">{esc(l)}</text>'
                       for k, l in enumerate(desc))
             + tl
-            + f'<line x1="{x + 24}" y1="{y0 + 396}" x2="{x + cw - 24}" y2="{y0 + 396}" stroke="{EDGE}"/>'
-            f'<text x="{x + 24}" y="{y0 + 417}" font-family="{SANS}" font-size="10" font-weight="700" letter-spacing="2" fill="{MUTED}">EM PRODUÇÃO EM</text>'
-            f'<text x="{x + 24}" y="{y0 + 434}" font-family="{SANS}" font-size="13" font-weight="700" fill="{GOLD}">{esc(used)}</text>'))
+            + f'<line x1="{x + 24}" y1="{y0 + 432}" x2="{x + cw - 24}" y2="{y0 + 432}" stroke="{EDGE}"/>'
+            f'<text x="{x + 24}" y="{y0 + 452}" font-family="{SANS}" font-size="10" font-weight="700" letter-spacing="2" fill="{MUTED}">EM PRODUÇÃO EM</text>'
+            f'<text x="{x + 24}" y="{y0 + 469}" font-family="{SANS}" font-size="13" font-weight="700" fill="{GOLD}">{esc(used)}</text>'))
         if i < 3:
             ax = x + cw
             out.append(f'<line x1="{ax}" y1="{y0 + 140}" x2="{ax + gap}" y2="{y0 + 140}" stroke="{GOLD}" stroke-opacity=".35"/>'
@@ -589,10 +616,10 @@ def contact(name, kicker, value, sub, icon, primary=False):
 
 
 def contacts():
-    contact("proposal", "NOVO PROJETO", "Pedir proposta", "Proposta técnica personalizada em 2 h úteis", ICON_DOC, True)
-    contact("email", "EMAIL", "operations@xdeltacore.com", "Operações, parcerias e imprensa", ICON_MAIL)
-    contact("site", "EMPRESA", "xdeltacore.com", "Serviços, portfólio e notícias", ICON_GLOBE)
-    contact("discord", "COMUNIDADE", "Discord X Delta Core", "Conversa direta com a equipa", ICON_CHAT)
+    contact("hire", "OPORTUNIDADES", "Trabalhar comigo", "Funções, freelance e colaborações", ICON_MAIL, True)
+    contact("github", "CÓDIGO", "github.com/Leonwardo", "Repositórios e contribuições", ICON_CODE)
+    contact("company", "PROJETOS PARA EMPRESAS", "Via X Delta Core", "Proposta técnica em 2 h úteis", ICON_DOC)
+    contact("discord", "COMUNIDADE", "Discord", "Conversa direta e partilha técnica", ICON_CHAT)
 
 
 # ───────────────────────── rodapé ─────────────────────────
@@ -606,32 +633,32 @@ def footer():
         + '<g clip-path="url(#frame)">'
         + '<ellipse cx="600" cy="112" rx="420" ry="120" fill="url(#glow)"/>'
         + orbit_lines(600, 112, [(560, 86, -4, 34), (380, 56, 3, 24)], seed=4)
-        + f'<text x="600" y="104" text-anchor="middle" font-family="{SANS}" font-size="62" font-weight="800" letter-spacing="-1" fill="{TXT}">'
-          f'X<tspan fill="{GOLD}">D</tspan>C</text>'
-        + f'<text x="600" y="138" text-anchor="middle" font-family="{SANS}" font-size="15" font-weight="700" letter-spacing="4" fill="{SOFT}">X DELTA CORE</text>'
-        + f'<text x="600" y="168" text-anchor="middle" font-family="{SANS}" font-size="13.5" fill="{MUTED}">'
-          f'Estratégia  <tspan fill="{GOLD}">·</tspan>  Design  <tspan fill="{GOLD}">·</tspan>  Engenharia</text>'
+        + f'<text x="600" y="100" text-anchor="middle" font-family="{SANS}" font-size="56" font-weight="800" letter-spacing="-2" fill="{TXT}">'
+          f'Leon<tspan font-family="{SERIF}" font-style="italic" font-weight="500" fill="{GOLD}">wardo</tspan></text>'
+        + f'<text x="600" y="136" text-anchor="middle" font-family="{SANS}" font-size="13.5" font-weight="700" letter-spacing="3.6" fill="{SOFT}">'
+          f'SOFTWARE ENGINEER  ·  FULL-STACK &amp; INFRAESTRUTURA</text>'
+        + f'<text x="600" y="166" text-anchor="middle" font-family="{SANS}" font-size="13.5" fill="{MUTED}">'
+          f'Produto  <tspan fill="{GOLD}">·</tspan>  APIs  <tspan fill="{GOLD}">·</tspan>  Dados  <tspan fill="{GOLD}">·</tspan>  Infraestrutura</text>'
         + f'<line x1="440" y1="192" x2="760" y2="192" stroke="{EDGE2}"/>'
         + f'<text x="600" y="216" text-anchor="middle" font-family="{SANS}" font-size="12" letter-spacing="1.5" fill="{MUTED}">'
-          f'Leonwardo  ·  Founder &amp; Chairman  ·  Faro, Portugal</text>'
+          f'Faro, Portugal  ·  Fundador da X Delta Core</text>'
         + f'<rect x="0" y="0" width="{W}" height="1.5" fill="url(#goldH)" opacity=".7"/></g>'
     )
-    write("footer.svg", doc(W, H, "X Delta Core — Estratégia, Design, Engenharia. Leonwardo, Founder & Chairman.", body))
+    write("footer.svg", doc(W, H, "Leonwardo — Software Engineer, full-stack e infraestrutura. Faro, Portugal.", body, serif=True))
 
 
 if __name__ == "__main__":
     print("A gerar assets/ …")
     header()
-    button("site", "xdeltacore.com", icon=ICON_GLOBE)
-    button("portfolio", "Portfólio", icon=ICON_GRID)
-    button("proposal", "Pedir proposta", primary=True, icon=ICON_DOC)
-    button("email", "Email", icon=ICON_MAIL)
+    button("work", "Ver trabalho", icon=ICON_GRID)
+    button("stack", "Stack técnica", icon=ICON_LAYERS)
+    button("contact", "Contactar", primary=True, icon=ICON_MAIL)
     for i, (t, k) in enumerate([
         ("Perfil", "QUEM SOU"),
-        ("Ecossistema", "SISTEMAS X DELTA CORE"),
-        ("Arquitetura & Stack", "COMO CONSTRUÍMOS"),
-        ("Atividade", "GITHUB + X-DELTA-CORE · AUTOMÁTICO"),
-        ("Contacto", "VAMOS CONVERSAR"),
+        ("Trabalho selecionado", "SISTEMAS QUE CONSTRUÍ"),
+        ("Stack técnica", "CAMADAS E FERRAMENTAS"),
+        ("Atividade", "GITHUB + ORGANIZAÇÕES · ATUALIZAÇÃO AUTOMÁTICA"),
+        ("Contacto", "OPORTUNIDADES E COLABORAÇÕES"),
     ], start=1):
         section(i, t, k)
     about()
