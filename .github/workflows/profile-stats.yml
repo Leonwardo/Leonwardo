@@ -1,20 +1,21 @@
-name: Profile stats
+name: Profile activity
 
 on:
   schedule:
-    - cron: "17 4 * * *" # diariamente às 04:17 UTC
+    - cron: "23 */6 * * *" # a cada 6 horas
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - "tools/build_stats.py"
+      - "tools/xdc_style.py"
       - ".github/workflows/profile-stats.yml"
 
 permissions:
   contents: write
 
 concurrency:
-  group: profile-stats
+  group: profile-activity
   cancel-in-progress: true
 
 jobs:
@@ -23,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Gerar assets/stats.svg
+      - name: Gerar assets/activity.svg e assets/activity-feed.svg
         run: python3 tools/build_stats.py "${{ github.repository_owner }}"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -33,7 +34,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/stats.svg
-          if git commit -m "chore(stats): atualizar estatísticas do perfil"; then
+          git add assets/activity.svg assets/activity-feed.svg
+          if git commit -m "chore(activity): atualizar atividade do perfil"; then
+            git pull --rebase
             git push
           fi
