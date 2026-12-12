@@ -77,7 +77,7 @@ def doc(w: int, h: int, title: str, body: str, style: str = "", serif: bool = Fa
 # Os SVG estáticos vivem numa pasta versionada (assets/v4/…): ao mudar de versão o
 # caminho muda e nenhum browser ou CDN mostra a versão antiga em cache.
 # Os SVG de atividade (atualizados a cada 6 h) ficam em assets/ com nome fixo.
-VERSION = "v4"
+VERSION = "v5"
 
 
 def write(name: str, content: str, static: bool = True) -> None:

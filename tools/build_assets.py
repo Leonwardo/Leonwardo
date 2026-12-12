@@ -254,7 +254,7 @@ def about():
     para = ["Engenheiro de software em Faro. Desenho e construo sistemas",
             "completos — interfaces, APIs, dados e servidores — e mantenho-os",
             "estáveis em produção. Fundei a X Delta Core, onde desenvolvo",
-            "produtos como o XDC Control e o XDC Portal."]
+            "produtos como o XDC Keel e o XDC Vigil."]
     body_txt = "".join(f'<text x="56" y="{202 + i * 27}" font-family="{SANS}" font-size="16.5" fill="{SOFT}">{esc(l)}</text>'
                        for i, l in enumerate(para))
     pillars = [("01", "Produto & UI", ["Interfaces rápidas,", "claras e acessíveis."]),
@@ -322,7 +322,7 @@ def about():
 
 
 # ───────────────────────── sistemas ─────────────────────────
-def sys_control():
+def sys_keel():
     W, H = 1200, 540
     S, OX = 240, 900
     hw, hh = S * 0.866, S * 0.5
@@ -374,7 +374,7 @@ def sys_control():
         x, y = 58 + (i % 2) * 270, 304 + (i // 2) * 36
         ft += (f'<rect x="{x}" y="{y - 10}" width="7" height="7" fill="{GOLD}" transform="rotate(45 {x + 3.5} {y - 6.5})"/>'
                f'<text x="{x + 20}" y="{y}" font-family="{SANS}" font-size="16" font-weight="500" fill="{SOFT}">{esc(f)}</text>')
-    st, _ = pill(58, 52, "EM PRODUÇÃO · v0.9.1 · PROJETO PRINCIPAL", GREEN)
+    st, _ = pill(58, 52, "EM PRODUÇÃO · v0.9.2 · PROJETO PRINCIPAL", GREEN)
     meta, mx = "", 58
     for lab, val in (("PAPEL", "Produto & engenharia"), ("STACK", "Python · FastAPI"), ("LICENÇA", "Source-available")):
         meta += (f'<text x="{mx}" y="438" font-family="{SANS}" font-size="10.5" font-weight="700" letter-spacing="2" fill="{MUTED}">{lab}</text>'
@@ -386,7 +386,7 @@ def sys_control():
            f'<animateTransform attributeName="transform" type="translate" values="0 0;3 0;0 0" dur="2.2s" repeatCount="indefinite"/></path></g>')
     left = (fade(0, st)
             + fade(1, f'<text x="54" y="148" font-family="{SANS}" font-size="60" font-weight="800" letter-spacing="-2" fill="{TXT}">XDC '
-                      f'<tspan font-family="{SERIF}" font-style="italic" font-weight="500" fill="{GOLD}">Control</tspan></text>')
+                      f'<tspan font-family="{SERIF}" font-style="italic" font-weight="500" fill="{GOLD}">Keel</tspan></text>')
             + fade(2, f'<text x="58" y="194" font-family="{SANS}" font-size="18.5" fill="{SOFT}">O seu servidor num só ecrã. Painel de gestão para</text>'
                       f'<text x="58" y="222" font-family="{SANS}" font-size="18.5" fill="{SOFT}">servidores Linux, instalado na própria máquina,</text>'
                       f'<text x="58" y="250" font-family="{SANS}" font-size="18.5" fill="{SOFT}">que nunca altera nada sem confirmação.</text>')
@@ -399,7 +399,7 @@ def sys_control():
             f'<clipPath id="frame"><rect width="{W}" height="{H}" rx="20"/></clipPath>' + gold_defs() + "</defs>")
     body = (defs + card(W, H, 20, "url(#bgl)") + '<g clip-path="url(#frame)">' + scene + left
             + f'<rect x="0" y="0" width="{W}" height="1.5" fill="url(#goldH)" opacity=".8"/></g>')
-    write("sys-control.svg", doc(W, H, "XDC Control — painel de gestão para servidores Linux. Em produção, v0.9.1. Abrir repositório.",
+    write("sys-keel.svg", doc(W, H, "XDC Keel — painel de gestão para servidores Linux. Em produção, v0.9.2. Abrir repositório.",
                                  body, FADE, serif=True))
 
 
@@ -500,25 +500,25 @@ def sys_row(name, kicker, title, desc, tags, status, status_col, meta, cta, embl
 
 
 def systems():
-    sys_control()
-    sys_row("portal", "PLATAFORMA WEB · GESTÃO DE CLIENTES", "XDC Portal",
-            ["Cada cliente acompanha o seu projeto num só lugar: etapas em tempo",
-             "real, tickets em conversa, reuniões e faturas — com painel para a equipa."],
-            ["6 idiomas", "Verificação em 2 passos", "Permissões por função"],
-            "EM PRODUÇÃO", GREEN, [("ENDEREÇO", "xdeltacore.com/login"), ("PERFIS", "Cliente · Técnico · Admin")],
-            "Abrir portal", emblem_portal)
+    sys_keel()
+    sys_row("portal", "SITE INSTITUCIONAL · PORTAL DE CLIENTES", "X Delta Core",
+            ["Site da empresa com serviços, casos e pedidos de orçamento, e portal",
+             "onde cada cliente acompanha projetos, tickets, reuniões e faturas."],
+            ["6 idiomas", "Portal de clientes", "Verificação em 2 passos"],
+            "EM PRODUÇÃO", GREEN, [("ENDEREÇO", "xdeltacore.com"), ("INCLUI", "Site · Portal · Orçamentos")],
+            "Abrir site", emblem_portal)
     sys_row("trackitmoney", "APLICAÇÃO WEB · FINANÇAS PESSOAIS E NEGÓCIO", "TrackItMoney",
             ["Finanças pessoais e de negócio: transações, subscrições, cofres,",
              "empréstimos, investimentos e ROI, com exportação Excel real."],
             ["React 18", "TypeScript", "XDC API", "15 conectores"],
             "EM PRODUÇÃO · v1.4", GREEN, [("ENDEREÇO", "track.xdeltacore.com"), ("RELAÇÃO", "Projeto parceiro")],
             "Abrir aplicação", emblem_money)
-    sys_row("sentinel", "OBSERVABILIDADE & SLA · EM DESENHO", "XDC Sentinel",
-            ["Centro de monitorização de todos os servidores e sites geridos:",
-             "uptime, alertas, incidentes, relatórios de SLA e páginas de estado."],
-            ["Agentes XDC Control", "Alertas", "Relatórios SLA", "Status pages"],
-            "EM ESPECIFICAÇÃO", GOLD, [("FASE", "Especificação técnica"), ("INTEGRA", "XDC Control · XDC Portal")],
-            "Ler especificação", emblem_radar)
+    sys_row("vigil", "APP DESKTOP E MOBILE · EM DESENVOLVIMENTO", "XDC Vigil",
+            ["Os servidores do XDC Keel sempre à vista: cápsula no topo do ecrã",
+             "no Windows e macOS e app Android, ligados só pela rede privada."],
+            ["Windows · macOS", "Android", "Emparelhamento por QR", "Núcleo em Rust"],
+            "PROTÓTIPO · v0.x", GOLD, [("FASE", "Em desenvolvimento"), ("INTEGRA", "XDC Keel")],
+            "Ver repositório", emblem_radar)
 
 
 # ───────────────────────── arquitetura / stack ─────────────────────────
@@ -550,14 +550,14 @@ def stack():
           ("JavaScript", "js"), ("HTML5 & CSS", "html")], "TrackItMoney · XDC Portal"),
         ("Serviços & APIs", ["APIs documentadas e", "serviços seguros."],
          [("Node.js", "nodejs"), ("Express", "express"), ("Python", "py"), ("FastAPI", "fastapi"),
-          ("ASP.NET Core", "dotnet"), ("PHP", "php")], "XDC Control · XDC API"),
+          ("ASP.NET Core", "dotnet"), ("PHP", "php")], "XDC Keel · XDC API"),
         ("Dados", ["Modelos claros, relatórios", "e exportação."],
          [("MySQL", "mysql"), ("PostgreSQL", "postgres"), ("SQLite", "sqlite"),
           ("ExcelJS", None, "XLS", "#3FB27F"), ("Chart.js", None, "CH", "#FF6384"), ("Recharts", None, "RC", "#22B5BF")],
          "Dashboards BI · TrackItMoney"),
         ("Infraestrutura", ["Servidores geridos, deploy", "e monitorização."],
          [("Linux", "linux"), ("Nginx", "nginx"), ("Docker", "docker"), ("Cloudflare", "cloudflare"),
-          ("GitHub Actions", "githubactions"), ("Git", "git")], "XDC Control"),
+          ("GitHub Actions", "githubactions"), ("Git", "git")], "XDC Keel"),
     ]
     cw, gap, x0, y0, ch = 264, 28, 30, 30, 480
     out = []
@@ -616,7 +616,7 @@ def contact(name, kicker, value, sub, icon, primary=False):
 
 
 def contacts():
-    contact("hire", "OPORTUNIDADES", "Trabalhar comigo", "Funções, freelance e colaborações", ICON_MAIL, True)
+    contact("hire", "OPORTUNIDADES · EMAIL", "fleonwardo@gmail.com", "Funções, freelance e colaborações", ICON_MAIL, True)
     contact("github", "CÓDIGO", "github.com/Leonwardo", "Repositórios e contribuições", ICON_CODE)
     contact("company", "PROJETOS PARA EMPRESAS", "Via X Delta Core", "Proposta técnica em 2 h úteis", ICON_DOC)
     contact("discord", "COMUNIDADE", "Discord", "Conversa direta e partilha técnica", ICON_CHAT)
@@ -624,27 +624,32 @@ def contacts():
 
 # ───────────────────────── rodapé ─────────────────────────
 def footer():
-    W, H = 1200, 240
+    W, H = 1200, 280
+    sep = f'  <tspan fill="{GOLD}">·</tspan>  '
     body = (
         "<defs>" + gold_defs()
         + f'<radialGradient id="glow"><stop offset="0" stop-color="{GOLD}" stop-opacity=".12"/><stop offset="1" stop-color="{GOLD}" stop-opacity="0"/></radialGradient>'
         + f'<clipPath id="frame"><rect width="{W}" height="{H}" rx="20"/></clipPath></defs>'
         + card(W, H, 20, BG)
         + '<g clip-path="url(#frame)">'
-        + '<ellipse cx="600" cy="112" rx="420" ry="120" fill="url(#glow)"/>'
-        + orbit_lines(600, 112, [(560, 86, -4, 34), (380, 56, 3, 24)], seed=4)
-        + f'<text x="600" y="100" text-anchor="middle" font-family="{SANS}" font-size="56" font-weight="800" letter-spacing="-2" fill="{TXT}">'
-          f'Leon<tspan font-family="{SERIF}" font-style="italic" font-weight="500" fill="{GOLD}">wardo</tspan></text>'
-        + f'<text x="600" y="136" text-anchor="middle" font-family="{SANS}" font-size="13.5" font-weight="700" letter-spacing="3.6" fill="{SOFT}">'
+        + '<ellipse cx="600" cy="120" rx="460" ry="130" fill="url(#glow)"/>'
+        # órbita larga que contorna o conteúdo (não passa por cima do texto)
+        + orbit_lines(600, 140, [(585, 126, 0, 40)], seed=4)
+        + f'<g transform="translate(600 44)"><rect x="-7" y="-7" width="14" height="14" fill="none" stroke="{GOLD}" '
+          f'stroke-width="1.4" transform="rotate(45)"/><rect x="-2.5" y="-2.5" width="5" height="5" fill="{GOLD}" transform="rotate(45)"/></g>'
+        # mesma tipografia do header: uma só família e um só tamanho
+        + f'<text x="600" y="118" text-anchor="middle" font-family="{SANS}" font-size="60" font-weight="800" letter-spacing="-2.4" fill="{TXT}">'
+          f'Leon<tspan fill="{GOLD}">wardo</tspan></text>'
+        + f'<text x="600" y="152" text-anchor="middle" font-family="{SANS}" font-size="13" font-weight="700" letter-spacing="3.6" fill="{SOFT}">'
           f'SOFTWARE ENGINEER  ·  FULL-STACK &amp; INFRAESTRUTURA</text>'
-        + f'<text x="600" y="166" text-anchor="middle" font-family="{SANS}" font-size="13.5" fill="{MUTED}">'
-          f'Produto  <tspan fill="{GOLD}">·</tspan>  APIs  <tspan fill="{GOLD}">·</tspan>  Dados  <tspan fill="{GOLD}">·</tspan>  Infraestrutura</text>'
-        + f'<line x1="440" y1="192" x2="760" y2="192" stroke="{EDGE2}"/>'
-        + f'<text x="600" y="216" text-anchor="middle" font-family="{SANS}" font-size="12" letter-spacing="1.5" fill="{MUTED}">'
-          f'Faro, Portugal  ·  Fundador da X Delta Core</text>'
+        + f'<text x="600" y="182" text-anchor="middle" font-family="{SANS}" font-size="14" fill="{MUTED}">'
+          f'Produto{sep}APIs{sep}Dados{sep}Infraestrutura</text>'
+        + f'<line x1="380" y1="210" x2="820" y2="210" stroke="{EDGE2}"/>'
+        + f'<text x="600" y="240" text-anchor="middle" font-family="{SANS}" font-size="13.5" font-weight="600" fill="{SOFT}">'
+          f'fleonwardo@gmail.com{sep}github.com/Leonwardo{sep}Faro, Portugal</text>'
         + f'<rect x="0" y="0" width="{W}" height="1.5" fill="url(#goldH)" opacity=".7"/></g>'
     )
-    write("footer.svg", doc(W, H, "Leonwardo — Software Engineer, full-stack e infraestrutura. Faro, Portugal.", body, serif=True))
+    write("footer.svg", doc(W, H, "Leonwardo — Software Engineer, full-stack e infraestrutura. fleonwardo@gmail.com. Faro, Portugal.", body))
 
 
 if __name__ == "__main__":
